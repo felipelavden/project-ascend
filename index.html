@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>PROJECT ASCEND</title>
+<meta name="description" content="Una misión privada. Season I.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- AMBIENT NOISE / GRAIN -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Living background — lives at body level so it always covers the full
+     viewport correctly, regardless of #app's internal scroll or filter -->
+<div id="sky" class="sky" aria-hidden="true">
+  <div id="sky-gradient" class="sky-gradient"></div>
+  <div class="sky-fog"></div>
+  <div class="sky-orb sky-orb-a"></div>
+  <div class="sky-orb sky-orb-b"></div>
+  <div class="sky-orb sky-orb-c"></div>
+  <div id="sky-stars" class="sky-stars"></div>
+  <div id="sky-dust" class="sky-dust"></div>
+</div>
+
+<!-- Boot overlay: descent transition — body-level, same reason -->
+<div id="descent" class="descent hide">
+  <p class="descent-text">Abriendo sistema<span class="dots"></span></p>
+</div>
+
+<!-- ============================================================ -->
+<!-- 0. PORTAL — access ceremony                                    -->
+<!-- ============================================================ -->
+<section id="portal" class="screen" aria-label="Acceso">
+  <div class="portal-inner">
+    <p class="portal-mark">P.A.</p>
+    <div class="portal-field">
+      <input type="text" id="portal-input" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Código de acceso" />
+      <div class="portal-line"></div>
+    </div>
+    <p class="portal-hint" id="portal-hint">&nbsp;</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ACT I — EL SILENCIO                                            -->
+<!-- ============================================================ -->
+<section id="act1" class="screen" aria-hidden="true">
+  <div class="act1-inner">
+    <p class="act1-line" data-line="1">Llevamos meses posponiendo esto.</p>
+    <p class="act1-line" data-line="2">Esta noche, eso termina.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ACT I.5 — EL EVENTO (establishing beat, private/exclusive)    -->
+<!-- ============================================================ -->
+<section id="actEvent" class="screen" aria-hidden="true">
+  <div class="event-stars" aria-hidden="true"></div>
+  <div class="event-inner">
+    <p class="event-line" data-e="1">Un evento privado.</p>
+    <p class="event-line" data-e="2">Solo dos personas tienen acceso.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ACT II — EL BRIEFING                                           -->
+<!-- ============================================================ -->
+<section id="act2" class="screen" aria-hidden="true">
+  <div class="terminal">
+    <p class="term-line" data-t="1">Connecting<span class="dots"></span></p>
+    <p class="term-line" data-t="2">Authenticating<span class="dots"></span></p>
+    <p class="term-line" data-t="3">Searching participants<span class="dots"></span></p>
+    <p class="term-line term-found" data-t="4">Participant found — <strong>FELIPE</strong></p>
+    <p class="term-line" data-t="5">Searching second participant<span class="dots"></span></p>
+    <p class="term-line term-found" data-t="6">Participant found — <strong>MARI</strong></p>
+    <p class="term-line" data-t="7">Synchronizing<span class="dots"></span></p>
+    <p class="term-line" data-t="8">Creating team<span class="dots"></span></p>
+    <p class="term-line term-complete" data-t="9">Connection complete.</p>
+  </div>
+
+  <div class="briefing-reveal">
+    <p class="eyebrow">Season I</p>
+    <h1 class="reveal-title">PROJECT<br>ASCEND</h1>
+    <p class="reveal-tag">31 Days To Become Someone New</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ACT III → MISSION CONTROL (app shell)                          -->
+<!-- ============================================================ -->
+<section id="app" class="screen app-screen" aria-hidden="true">
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="brand-mark">ASCEND</span>
+      <span class="brand-season">Season I</span>
+      <span id="live-clock" class="live-clock"><span id="clock-time">--:--</span></span>
+    </div>
+    <nav class="topbar-nav">
+      <button class="nav-btn" data-view="home">Inicio</button>
+      <button class="nav-btn" data-view="mission">Misión</button>
+      <button class="nav-btn" data-view="pillars">Pilares</button>
+      <button class="nav-btn" data-view="archive">Archivo</button>
+      <button class="nav-btn" data-view="signal">Señal</button>
+      <button class="nav-btn" data-view="mentor">Mentor IA</button>
+    </nav>
+    <div class="topbar-right">
+      <span id="sync-dot" class="sync-dot" title="Sincronización"></span>
+      <button id="ambient-btn" class="ambient-btn" type="button">🎵 Activar ambiente</button>
+      <button id="settings-btn" class="settings-btn" type="button" title="Ajustes de tu perfil">⚙</button>
+      <button id="operative-chip" class="operative-chip" data-op="felipe">F</button>
+    </div>
+  </header>
+
+  <!-- HOME — the personal entry point for each profile -->
+  <main id="view-home" class="view active view-in">
+    <section class="home-hero reveal">
+      <div class="home-photo" id="home-photo"></div>
+      <p class="home-eyebrow" id="home-eyebrow">Season I</p>
+      <h1 class="home-name" id="home-name">Felipe</h1>
+      <p class="home-intro" id="home-intro"></p>
+    </section>
+    <section class="rank-panel reveal">
+      <div class="rank-badge" id="rank-badge">
+        <span class="rank-icon" id="rank-icon">🥉</span>
+        <div>
+          <p class="rank-label" id="rank-label">Bronce</p>
+          <p class="rank-sub">Rango del operativo</p>
+        </div>
+      </div>
+      <div class="radar-wrap" id="radar-wrap"></div>
+    </section>
+    <section class="home-block reveal">
+      <p class="section-label">Por qué existe esto</p>
+      <p class="home-text" id="home-why"></p>
+    </section>
+    <section class="home-block reveal">
+      <p class="section-label">Visión a largo plazo</p>
+      <p class="home-text" id="home-vision"></p>
+    </section>
+    <section class="home-block reveal">
+      <p class="section-label">El sueño final</p>
+      <p class="home-text" id="home-dream"></p>
+    </section>
+    <section class="home-block home-quote reveal">
+      <p id="home-quote"></p>
+    </section>
+    <section class="home-block reveal">
+      <p class="section-label">Misión de hoy</p>
+      <p class="home-text" id="home-current"></p>
+      <button class="btn-primary" id="home-go-mission">Ir a Mission Control</button>
+    </section>
+    <section class="home-block reveal">
+      <p class="section-label">Consejo de hoy</p>
+      <p class="home-text" id="home-advice"></p>
+    </section>
+  </main>
+
+  <!-- MAIN VIEW: MISSION (today) -->
+  <main id="view-mission" class="view">
+
+    <section class="ascent-panel reveal">
+      <div class="ascent-header">
+        <p class="ascent-eyebrow">Distancia recorrida</p>
+        <h2 class="ascent-day">Día <span id="current-day">01</span> <span class="of">/ 31</span></h2>
+      </div>
+      <div class="ascent-track-wrap">
+        <svg id="ascent-svg" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true">
+          <path id="ascent-path" d="M 10 200 C 150 190, 250 120, 380 130 S 600 60, 720 70 S 900 20, 990 15" />
+          <path id="ascent-path-fill" d="M 10 200 C 150 190, 250 120, 380 130 S 600 60, 720 70 S 900 20, 990 15" />
+        </svg>
+        <div id="ascent-nodes" class="ascent-nodes"></div>
+      </div>
+    </section>
+
+    <section class="flame-panel reveal">
+      <div class="flame-visual" id="flame-visual" data-state="dim">
+        <div class="flame-glow"></div>
+        <svg class="flame-svg" viewBox="0 0 100 140" aria-hidden="true">
+          <path class="flame-shape" d="M50 10 C20 50 15 75 30 100 C25 85 35 78 40 85 C38 65 55 55 50 40 C65 55 70 75 60 100 C80 80 78 50 50 10 Z"/>
+        </svg>
+      </div>
+      <p class="flame-label" id="flame-label">La señal de hoy: en espera</p>
+      <p class="flame-sub">Team XP — no hay ganadores. Solo una misión compartida.</p>
+    </section>
+
+    <section class="orders-panel reveal">
+      <p class="section-label">Órdenes del día</p>
+      <ul id="orders-list" class="orders-list"></ul>
+    </section>
+
+    <section class="nonneg-panel reveal">
+      <p class="section-label">Innegociables</p>
+      <ul id="nonneg-list" class="nonneg-list"></ul>
+    </section>
+
+    <section class="reflection-panel reveal">
+      <p class="section-label">Reflexión de la noche</p>
+      <div class="reflection-q">
+        <label>¿Qué hice bien hoy?</label>
+        <textarea data-q="1" rows="2"></textarea>
+      </div>
+      <div class="reflection-q">
+        <label>¿Qué me costó más?</label>
+        <textarea data-q="2" rows="2"></textarea>
+      </div>
+      <div class="reflection-q">
+        <label>¿Qué haré mejor mañana?</label>
+        <textarea data-q="3" rows="2"></textarea>
+      </div>
+      <button id="close-day-btn" class="btn-primary">Cerrar el día</button>
+    </section>
+
+    <section class="note-panel reveal">
+      <p class="section-label">Mensaje para el otro</p>
+      <p class="note-hint">Solo se leerá cuando ambos hayáis cerrado el día.</p>
+      <textarea id="note-input" rows="2" placeholder="Escribe algo para cuando el día termine..."></textarea>
+    </section>
+
+  </main>
+
+  <!-- VIEW: PILLARS -->
+  <main id="view-pillars" class="view">
+    <p class="view-title">Los Cinco Pilares</p>
+    <p class="view-sub">No son tareas. Son quiénes estáis construyendo.</p>
+    <div class="pillars-grid" id="pillars-grid"></div>
+  </main>
+
+  <!-- VIEW: ARCHIVE -->
+  <main id="view-archive" class="view">
+    <p class="view-title">El Archivo</p>
+    <p class="view-sub">Cada noche queda un rastro. Esto es quiénes estáis siendo.</p>
+    <div id="archive-list" class="archive-list"></div>
+  </main>
+
+  <!-- VIEW: SIGNAL (messages between the two) -->
+  <main id="view-signal" class="view">
+    <p class="view-title">La Señal</p>
+    <p class="view-sub">Mensajes que solo existen cuando ambos habéis terminado el día.</p>
+    <div id="signal-list" class="signal-list"></div>
+  </main>
+
+  <!-- VIEW: MENTOR IA — interface prepared, not yet connected to a real model -->
+  <main id="view-mentor" class="view">
+    <p class="view-title">Mentor IA</p>
+    <p class="view-sub">Próximamente. La interfaz ya está preparada — solo falta conectarla.</p>
+    <div class="mentor-shell reveal">
+      <div class="mentor-log" id="mentor-log">
+        <div class="mentor-msg mentor-msg-system">El Mentor IA conocerá vuestro progreso, pilares y misiones para acompañaros cada día. Todavía no está activo en esta temporada.</div>
+      </div>
+      <div class="mentor-input-row">
+        <input type="text" id="mentor-input" class="admin-field" placeholder="Disponible en una futura temporada..." disabled>
+        <button class="btn-primary" id="mentor-send" disabled>Enviar</button>
+      </div>
+    </div>
+  </main>
+
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
